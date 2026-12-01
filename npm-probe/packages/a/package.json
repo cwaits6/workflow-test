@@ -1,0 +1,12 @@
+{
+  "name": "@cwaits6/workflow-test-probe-a",
+  "version": "0.0.1",
+  "description": "Dry-run fixture for the shared npm-publish workflow. Never published.",
+  "license": "MIT",
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "workspace:build": "echo not a dependency"
+  }
+}
