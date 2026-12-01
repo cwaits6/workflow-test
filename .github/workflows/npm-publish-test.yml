@@ -1,0 +1,45 @@
+name: npm publish (test)
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["npm-probe/**", "npm-probe-bad/**", ".github/workflows/npm-publish-test.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  # Expected to pass: a published (dry run), b published as next with devDependencies stripped, c skipped.
+  publish:
+    permissions:
+      contents: read
+      id-token: write
+    uses: krypsis-io/.github/.github/workflows/npm-publish.yml@feat/npm-publish
+    with:
+      packages: npm-probe/packages/a npm-probe/packages/b npm-probe/packages/c
+      bun-version: "1.4.4"
+      install-command: cd npm-probe && bun install
+      build-command: echo "build step ran"
+      dry-run: true
+
+  # Expected to FAIL: a workspace: link in runtime dependencies can't be published.
+  guard:
+    permissions:
+      contents: read
+      id-token: write
+    uses: krypsis-io/.github/.github/workflows/npm-publish.yml@feat/npm-publish
+    with:
+      packages: npm-probe-bad/packages/d
+      bun-version: "1.4.4"
+      install-command: cd npm-probe-bad && bun install
+      dry-run: true
+
+  report:
+    needs: [publish]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PUBLISHED: ${{ needs.publish.outputs.published }}
+        run: |
+          echo "published output: $PUBLISHED"
+          [ "$PUBLISHED" = "@cwaits6/workflow-test-probe-a@0.0.1 @cwaits6/workflow-test-probe-b@0.0.2-rc.1" ]
