@@ -1,0 +1,1 @@
+{ "name": "@cwaits6/workflow-test-probe-d", "version": "0.0.1", "license": "MIT", "dependencies": { "@cwaits6/workflow-test-probe-a": "workspace:*" } }

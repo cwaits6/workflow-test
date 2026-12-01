@@ -1,0 +1,1 @@
+{ "name": "@cwaits6/workflow-test-probe-b", "version": "0.0.2-rc.1", "description": "Dry-run fixture: pre-release version and a workspace devDependency that must be stripped.", "license": "MIT", "files": ["index.js"], "devDependencies": { "@cwaits6/workflow-test-probe-a": "workspace:*" } }
