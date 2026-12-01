@@ -70,3 +70,14 @@ jobs:
           echo "published: '$PUBLISHED'  candidates: '$CANDIDATES'"
           [ -z "$PUBLISHED" ]
           [ "$CANDIDATES" = "@cwaits6/workflow-test-probe-a@0.0.1 @cwaits6/workflow-test-probe-b@0.0.2-rc.1" ]
+
+  # Control, expected to FAIL: the commit before the cache fix, with the same root package.json.
+  cache-control:
+    permissions:
+      contents: read
+      id-token: write
+    uses: krypsis-io/.github/.github/workflows/npm-publish.yml@ecbc5275cef8d98218a6c1cdca004cc9626a0284
+    with:
+      packages: npm-probe/packages/a
+      install-command: "true"
+      dry-run: true
