@@ -23,7 +23,7 @@ jobs:
   container-build:
     needs: release
     if: needs.release.outputs.new-release-published == 'true'
-    uses: krypsis-io/.github/.github/workflows/container-build.yml@7812cb84fe1a2fd6c499c7e900b3e54f12d96a80 # krypsis-io/.github#130 head
+    uses: krypsis-io/.github/.github/workflows/container-build.yml@main
     with:
       dockerfile: Dockerfile
       platforms: linux/amd64,linux/arm64
