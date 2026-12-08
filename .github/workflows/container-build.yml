@@ -11,7 +11,14 @@ permissions:
 
 jobs:
   build:
-    uses: krypsis-io/.github/.github/workflows/container-build.yml@main
+    uses: krypsis-io/.github/.github/workflows/container-build.yml@78d5c19a6b2cbd2cae123c46bc0d816204674976 # krypsis-io/.github#131 head
     with:
       dockerfile: Dockerfile
       platforms: linux/amd64,linux/arm64
+
+  build-combined:
+    uses: ./.github/workflows/combined-container-build.yml
+    with:
+      dockerfile: Dockerfile
+      platforms: linux/amd64,linux/arm64
+      tag-suffix: -combined
