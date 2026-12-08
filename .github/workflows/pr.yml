@@ -14,7 +14,7 @@ jobs:
   trivy:
     uses: krypsis-io/.github/.github/workflows/trivy.yml@main
   semgrep:
-    uses: krypsis-io/.github/.github/workflows/semgrep.yml@main
+    uses: krypsis-io/.github/.github/workflows/semgrep.yml@2d8c391550456ce569d0d76cc4bf33bb79289afb # krypsis-io/.github#132 head
     permissions:
       contents: write
       issues: write
