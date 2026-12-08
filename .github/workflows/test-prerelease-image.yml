@@ -1,0 +1,31 @@
+name: Test latest-on-prerelease
+
+# Dispatch on a tag ref. mode=default omits the input; mode=false sets it.
+# Uses krypsis-io/.github#131's head.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [default, "false"]
+        default: default
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  default:
+    if: inputs.mode == 'default'
+    uses: krypsis-io/.github/.github/workflows/container-build.yml@78d5c19a6b2cbd2cae123c46bc0d816204674976 # krypsis-io/.github#131 head
+    with:
+      dockerfile: Dockerfile
+      platforms: linux/amd64,linux/arm64
+  latest-off:
+    if: inputs.mode == 'false'
+    uses: krypsis-io/.github/.github/workflows/container-build.yml@78d5c19a6b2cbd2cae123c46bc0d816204674976 # krypsis-io/.github#131 head
+    with:
+      dockerfile: Dockerfile
+      platforms: linux/amd64,linux/arm64
+      latest-on-prerelease: false
